@@ -54,7 +54,9 @@ const filterByYear = filePath => {
 
 const retrieveFiles = () => {
   return readDir(config.get('resourcePath'))
-    .then(files => files.filter(file => fileFilter(file)));
+    .then(files => {
+      return files.filter(file => fileFilter(file));
+    });
 };
 
 const getContents = (filename) => {

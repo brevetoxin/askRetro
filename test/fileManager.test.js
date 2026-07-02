@@ -7,7 +7,7 @@ const config = require('../components/configuration');
 const chai = require('chai');
 const expect = chai.expect;
 
-describe.only('File Manager', () => {
+describe('File Manager', () => {
   let configStub;
   beforeEach(() => {
     configStub = sinon.stub(config, 'get');
@@ -63,7 +63,7 @@ describe.only('File Manager', () => {
       expect(fileManager.filterByYear('/2017eve/2017STL.EVN')).to.equal(true);
     });
     it('Returns true when start year is years in past and file is after start', () => {
-      configStub.onFirstCall().returns(-3);
+      configStub.onFirstCall().returns(-2);
       configStub.onSecondCall().returns();
       expect(fileManager.filterByYear('/2017eve/2017STL.EVN')).to.equal(true);
     });
